@@ -25,7 +25,7 @@ import signal
 import zmq
 from binascii import hexlify
 from threading import Thread, Event, Lock
-from Queue import Queue
+from queue import Queue
 
 ESP_START_BYTE_0 = '\x22'
 ESP_START_BYTE_1 = '\x69'

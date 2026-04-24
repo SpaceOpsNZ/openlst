@@ -14,12 +14,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+from __future__ import print_function
 import six
 import abc
 import time
 import logging
 from threading import Thread, Lock
-from Queue import Queue, Empty
+from queue import Queue, Empty
 from .translator import Translator
 from .radio_mux import DEFAULT_RX_SOCKET, DEFAULT_TX_SOCKET
 
