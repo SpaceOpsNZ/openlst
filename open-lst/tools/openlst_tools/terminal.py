@@ -15,6 +15,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 from __future__ import print_function
+import six
+from builtins import input, range
 import argparse
 import zmq
 from blessed import Terminal
@@ -88,7 +90,7 @@ class RadioTerminal(object):
         self._connect_zmq()
         while self.running:
             msgs = dict(self.poller.poll(50))
-            for sock, msg in msgs.iteritems():
+            for sock, msg in six.iteritems(msgs):
                 if sock == self.rx:
                     msg = self.rx.recv()
                     self.insert_msg("<", self._process_zmq_msg(msg))
@@ -108,7 +110,7 @@ class RadioTerminal(object):
 
     def insert_msg(self, prompt, msg):
         ''' Clear the current line, print some text, then reprint the line '''
-        if type(msg) == str:
+        if isinstance(msg, six.string_types):
             msg = bytearray(msg)
         if self.raw:
             msg = ' '.join('{:02x}'.format(x) for x in msg)
@@ -146,7 +148,7 @@ class RadioTerminal(object):
 
     def _input_loop(self):
         try:
-            self.user_buffer = raw_input('> ')
+            self.user_buffer = input('> ')
             self._command_preprocessor()
         except (KeyboardInterrupt, EOFError):
             if readline.get_line_buffer() != '':
@@ -229,7 +231,7 @@ def _pretty_list_print(l, width=80):
     nrow = len(l) / ncol
     lrow = len(l) - (nrow * ncol)
     pstr = "{{:<{nchar}}}".format(nchar=nchar) * ncol
-    pstr = "\n".join([pstr for i in xrange(nrow)])
+    pstr = "\n".join([pstr for i in range(nrow)])
     if lrow != 0:
         pstr += "\n" + "{{:<{nchar}}}".format(nchar=nchar) * lrow
     print(pstr.format(*l))
@@ -240,7 +242,7 @@ def _navigate_tree(cmd_list, tree):
         Last level should be a list                                 '''
     cmd = cmd_list.pop(0)
     if len(cmd_list) == 0:
-        flat_level = tree if type(tree) == list else tree.keys()
+        flat_level = tree if isinstance(tree, list) else tree.keys()
         if cmd in flat_level:
             return [cmd]
         else:

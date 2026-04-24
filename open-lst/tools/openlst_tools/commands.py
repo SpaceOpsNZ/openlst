@@ -14,6 +14,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import six
 import abc
 import time
 import logging
@@ -52,7 +53,7 @@ class CommandHandler(object):
     __metaclass__ = abc.ABCMeta
 
     def __init__(self, hwid):
-        if isinstance(hwid, basestring):
+        if isinstance(hwid, six.string_types):
             self.hwid = int(hwid, 16)
         else:
             self.hwid = hwid
@@ -238,7 +239,7 @@ class ZMQCommandHandler(CommandHandler):
 
     def poll_message(self, timeout):
         msgs = dict(self.poller.poll(timeout * 1000))
-        for sock, msg in msgs.iteritems():
+        for sock, msg in six.iteritems(msgs):
             if sock == self.rx:
                 return self.rx.recv()
         return None

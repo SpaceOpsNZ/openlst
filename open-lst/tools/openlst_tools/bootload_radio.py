@@ -14,6 +14,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+from builtins import range
 import os
 import argparse
 import logging
@@ -106,7 +107,7 @@ def main():
             pass
         time.sleep(1.5)
     # Load pages
-    for page in xrange(FLASH_APP_START, FLASH_APP_END + 1, FLASH_PAGE_SIZE):
+    for page in range(FLASH_APP_START, FLASH_APP_END + 1, FLASH_PAGE_SIZE):
         page_number = page // FLASH_PAGE_SIZE
         page_data = app_section[page:page + FLASH_PAGE_SIZE]
         if all(b == 0xff for b in page_data):
